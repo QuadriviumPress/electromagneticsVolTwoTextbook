@@ -1,7 +1,8 @@
 {
   "files": {
-    ".bindery/README.md": "afeaddc12aef0e9d1864bd6d992bfb0503dca812443df2228fc60d798aad1612",
+    ".bindery/README.md": "dbaad0bd7114f049d92a48b674f2522463bf4d45fddfd2cc6d6fbf00acc39ff2",
     ".bindery/check.mjs": "b13522686632fe653f6bd7955375925183cd81a3b3965d34b1a99f44aff4e1a7",
+    ".bindery/clean.mjs": "e57db70e18de579b8a7eaad261e0f2fc145ef64020fb7d626739cb9d6e0de6d2",
     ".bindery/eleventy-reader.tgz": "22a775e6ff26be56cc875f0f07dd8d96a0370f6e9fcad949bd362455fb06dab5",
     ".bindery/eleventy-tools.tgz": "e930a513c7083048e4c6654d5b642d3a118ed5454a4c9d285f6e33acae0b4973",
     ".github/actions/eleventy-setup/action.yml": "5344f3235dcc2dd04fff7713278cb1a9d2e09038e1dd630ce66e9837574f31f6",
@@ -20,6 +21,7 @@
     "book:audit": "node .bindery/check.mjs",
     "book:build": "npm run book:assets && npm run build",
     "book:check": "npm run book:audit && npm run book:build && npm run book:verify",
+    "book:clean": "node .bindery/clean.mjs",
     "book:pdf": "node node_modules/@quadriviumpress/eleventy-tools/pdf.js electromagneticsVolTwoTextbook",
     "book:release": "npm run book:check && npm run book:pdf && npm run book:check && node node_modules/@quadriviumpress/eleventy-tools/pdf.js electromagneticsVolTwoTextbook --verify",
     "book:serve": "npm run book:assets && npm run serve",
