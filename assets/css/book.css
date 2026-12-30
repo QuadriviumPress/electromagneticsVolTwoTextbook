@@ -4,7 +4,7 @@
 
 /* ==================== Custom Properties for Physics Book ==================== */
 :root {
-  /* Electromagnetics Vol. 2 colors (VT maroon/orange, after the print cover) */
+  /* Electromagnetics colors (VT maroon/orange, after the print cover) */
   --physics-color-primary: #861f41;
   --physics-color-primary-hover: #6d1935;
   --physics-color-secondary: #5f2167;
@@ -972,7 +972,7 @@ li.collapsible.expanded > .toc-toggle svg {
   font-weight: bold;
 }
 
-/* ==================== Electromagnetics Vol. 2 content ==================== */
+/* ==================== Electromagnetics content ==================== */
 
 /* Key-takeaway boxes (LaTeX mdframed with yellow background) */
 .highlight-box {

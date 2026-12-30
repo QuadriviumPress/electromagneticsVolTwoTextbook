@@ -11,10 +11,10 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { modulesDir, generatedFiguresDir } from '../lib/paths.js';
+import { figuresSrcDir, generatedFiguresDir } from '../lib/paths.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const srcDir = modulesDir(root);
+const srcDir = figuresSrcDir(root);
 const outDir = generatedFiguresDir(root);
 
 const probe = spawnSync('dvisvgm', ['--version'], { encoding: 'utf8' });

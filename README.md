@@ -4,7 +4,7 @@ Eleventy build of **Electromagnetics, Volume 2** by Steven W. Ellingson
 (VT Publishing, 2020), rendering the original LaTeX source to a searchable,
 offline-capable web textbook.
 
-- **Live site:** https://quadriviumpress.github.io/electromagneticsVolTwoTextbook/
+- **Live site:** https://quadriviumpress.com/electromagneticsVolTwoTextbook/
 - **Print edition of record:** https://doi.org/10.21061/electromagnetics-vol-2
 - **License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 

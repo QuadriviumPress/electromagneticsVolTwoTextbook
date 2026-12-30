@@ -24,12 +24,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { glob } from 'glob';
 import * as cheerio from 'cheerio';
+import { book } from '@quadriviumpress/eleventy-tools/book.js';
+import config from '../lib/config.js';
+import { figuresSrcDir } from '../lib/paths.js';
 import { parseBook } from '../lib/parse/book.js';
 import { buildModel } from '../lib/model/numbering.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteDir = path.join(root, '_site');
-const PREFIX = process.env.VERCEL ? '' : '/electromagneticsVolTwoTextbook';
+const PREFIX = book.pathPrefix.replace(/\/+$/, '');
 const CI = !!process.env.CI;
 
 let failures = 0;
@@ -61,8 +64,8 @@ for (const page of model.pages) {
   }
 }
 if (missingPages === 0) pass(`all ${model.pages.length} model pages emitted`);
-if (model.pages.length < 100) fail(`page floor: expected >=100 model pages, got ${model.pages.length}`);
-else pass('page count above floor (100)');
+if (model.pages.length < config.pageFloor) fail(`page floor: expected >=${config.pageFloor} model pages, got ${model.pages.length}`);
+else pass(`page count above floor (${config.pageFloor})`);
 
 // ---------- load all HTML ---------------------------------------------------
 const htmlFiles = (await glob('**/*.html', { cwd: siteDir })).filter(
@@ -130,7 +133,7 @@ for (const [, { $ }] of pages) {
   });
 }
 const epsCount = fs
-  .readdirSync(path.join(root, 'oem-v2_distro-FINAL', 'modules'))
+  .readdirSync(figuresSrcDir(root))
   .filter(f => f.endsWith('.eps')).length;
 const svgDir = path.join(siteDir, 'figures');
 const svgsEmitted = fs.existsSync(svgDir)
@@ -236,7 +239,7 @@ if (!fs.existsSync(indexPath)) {
   fail('search_index.json missing (postbuild not run?)');
 } else {
   const docs = JSON.parse(fs.readFileSync(indexPath, 'utf8')).documents;
-  if (docs.length > 90) pass(`search index: ${docs.length} documents`);
+  if (docs.length > config.searchFloor) pass(`search index: ${docs.length} documents`);
   else fail(`search index too small: ${docs.length} documents`);
 }
 
@@ -266,7 +269,7 @@ if (!bookIndexFile) {
   const refs = bookIndexFile.$('.index-entries a').length;
   if (letters >= 20) pass(`${letters} letter sections`);
   else fail(`only ${letters} letter sections`);
-  if (refs >= 450) pass(`${refs} linked index references`);
+  if (refs >= config.indexRefFloor) pass(`${refs} linked index references`);
   else fail(`only ${refs} linked index references`);
 }
 
