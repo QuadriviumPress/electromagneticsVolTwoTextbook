@@ -21,9 +21,10 @@ import path from 'path';
 import { glob } from 'glob';
 import * as cheerio from 'cheerio';
 import MiniSearch from 'minisearch';
+import { writeIndex } from '@quadriviumpress/eleventy-tools';
 import { printHeader, printDivider, printSuccess, printSummary } from './lib/reporter.js';
 import { runCli } from './lib/cli.js';
-import { getBaseDir, readFile, writeFile } from './lib/files.js';
+import { getBaseDir, readFile } from './lib/files.js';
 
 const DEFAULT_BASE_URL = process.env.VERCEL ? '/' : '/electromagneticsVolTwoTextbook/';
 
@@ -80,6 +81,7 @@ class SearchIndexBuilder {
       ],
     });
 
+    htmlFiles.sort();
     this.stats.filesFound = htmlFiles.length;
     console.log(`Found ${htmlFiles.length} HTML files to index\n`);
 
@@ -102,34 +104,9 @@ class SearchIndexBuilder {
     // Create MiniSearch index
     console.log(`\nIndexing ${this.documents.length} documents...`);
 
-    const miniSearch = new MiniSearch({
-      fields: ['title', 'content'],
-      storeFields: ['title', 'url', 'preview'],
-      searchOptions: {
-        boost: { title: 2 },
-        fuzzy: 0.2,
-        prefix: true,
-      },
-    });
-
-    miniSearch.addAll(this.documents);
-
-    // Serialize the index
-    const indexData = {
-      index: miniSearch.toJSON(),
-      documents: this.documents.map(doc => ({
-        id: doc.id,
-        title: doc.title,
-        url: doc.url,
-        preview: doc.preview,
-      })),
-    };
-
-    // Write to file
     const outputPath = path.join(this.baseDir, this.siteDir, this.outputFile);
-    writeFile(outputPath, JSON.stringify(indexData));
-
-    this.printResults(outputPath, JSON.stringify(indexData).length);
+    const size = writeIndex(MiniSearch, this.documents, outputPath, true);
+    this.printResults(outputPath, size);
     return this.stats.errors === 0;
   }
 
